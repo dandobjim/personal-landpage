@@ -1,14 +1,16 @@
 # personal-landpage
 
-Source of [ddoblas.dev](https://ddoblas.dev), the personal website of Daniel Doblas Jiménez. It is a single static page with an arcade "character select" theme, served by GitHub Pages.
+Source of [ddoblas.dev](https://ddoblas.dev), the personal website of Daniel Doblas Jiménez. It is a single static page with an arcade "character select" theme, served by Cloudflare Pages.
 
 ## Structure
 
 | Path | Purpose |
 | --- | --- |
 | `index.html` | All page content, rendered as static HTML (readable by crawlers and link previews without JavaScript) |
+| `app.js` | Canvas drawings, button sound and copy button |
+| `_headers` | Security headers applied by Cloudflare Pages |
 | `src/input.css` | Tailwind entry point plus the custom pixel-art styles |
-| `styles.css` | Compiled, minified CSS. **Generated, but committed** because GitHub Pages serves the repository as-is |
+| `styles.css` | Compiled, minified CSS. **Generated, but committed** because Cloudflare Pages serves the repository as-is |
 | `og.png` | 1200×630 social preview image referenced by the Open Graph tags |
 | `tailwind.config.js` | Theme colors and fonts; scans `index.html` for classes |
 
@@ -27,6 +29,12 @@ npm run build    # one-off minified build
 Open `index.html` in a browser to preview.
 
 **Always run `npm run build` and commit `styles.css` together with any change to `index.html`.** The `CSS` workflow fails if the committed stylesheet is stale.
+
+## Security headers
+
+`_headers` sets a strict Content-Security-Policy. Inline `<script>`, inline `<style>`, `style=""` and `onclick=""` are blocked: put JavaScript in `app.js` and styles in `src/input.css`. Any new external resource (analytics, fonts, images, embeds) must be added to the policy, or the browser will refuse to load it.
+
+Cloudflare features that inject inline scripts (such as Bot Fight Mode's JavaScript detections) are blocked by this policy too.
 
 ## Updating content
 
